@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>STUDIO_X | Premium Creative Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#e7bcbc",
+                        "on-surface-variant": "#4c4546",
+                        "surface-container-high": "#eae7e7",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-dim": "#dcd9d9",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-tertiary-container": "#a07b7b",
+                        "outline": "#7e7576",
+                        "surface-container": "#f0eded",
+                        "inverse-surface": "#313030",
+                        "tertiary-container": "#2d1516",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1b1b",
+                        "tertiary-fixed": "#ffdada",
+                        "on-secondary-container": "#616363",
+                        "primary-fixed": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary-container": "#dfe0e0",
+                        "background": "#fcf9f8",
+                        "secondary-fixed": "#e2e2e2",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "primary-container": "#1b1b1b",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-variant": "#e5e2e1",
+                        "outline-variant": "#cfc4c5",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-primary": "#c6c6c6",
+                        "inverse-on-surface": "#f3f0ef",
+                        "tertiary": "#000000",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "surface-tint": "#5e5e5e",
+                        "on-tertiary-fixed": "#2d1516",
+                        "surface": "#fcf9f8",
+                        "secondary": "#5d5f5f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#848484",
+                        "on-primary-fixed-variant": "#474747",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-tertiary-fixed-variant": "#5d3f3f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "24px",
+                        "stack-lg": "40px",
+                        "stack-md": "16px",
+                        "section-gap": "160px",
+                        "margin-desktop": "80px",
+                        "stack-sm": "8px",
+                        "gutter": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-mono": ["JetBrains Mono"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "display-xl": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-mono": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "display-lg": ["80px", {"lineHeight": "84px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                        "display-xl": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #fcf9f8;
+            color: #1c1b1b;
+            cursor: none;
+        }
+        
+        #custom-cursor {
+            width: 40px;
+            height: 40px;
+            background-color: #f9cdcd;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out, width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-active {
+            width: 100px;
+            height: 100px;
+            background-color: #ffffff;
+        }
+
+        .cursor-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: #000;
+        }
+
+        .cursor-active .cursor-text {
+            opacity: 1;
+        }
+
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .mask-image {
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        .perspective-text {
+            display: inline-block;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+        }
+    </style>
+</head>
+<body class="font-body-md bg-background text-on-background selection:bg-tertiary-fixed-dim">
+<div id="custom-cursor">
+<span class="cursor-text">View</span>
+</div>
+<!-- Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b-2 border-primary dark:border-primary-fixed">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-md mx-auto">
+<a class="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary dark:text-primary-fixed tracking-tighter uppercase" href="#">STUDIO_X</a>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-body-md text-body-md uppercase tracking-widest text-primary font-bold border-b-2 border-primary transition-colors duration-300" href="#work">Work</a>
+<a class="font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors duration-300" href="#about">About</a>
+<a class="font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors duration-300" href="#thinking">Thinking</a>
+<a class="font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors duration-300" href="#contact">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 font-label-mono text-label-mono uppercase tracking-widest hover:bg-tertiary-fixed-dim hover:text-primary transition-all duration-300">Hire Me</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-end pt-32 overflow-hidden bg-primary text-on-primary">
+
+<div class="relative z-10 w-full px-margin-mobile md:px-margin-desktop pb-stack-lg md:pb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8">
+<h1 class="font-display-xl text-[64px] md:text-display-xl uppercase leading-none mb-12 animate-in fade-in slide-in-from-bottom-12 duration-1000">
+                        CREATIVE<br/>
+<span class="flex items-center gap-4">
+                            DESIGNER 
+                            <span class="inline-block w-12 h-12 md:w-24 md:h-24 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+</span>
+</h1>
+<div class="flex flex-col md:flex-row items-start md:items-center gap-8">
+<p class="font-body-lg text-body-lg max-w-xl text-on-primary/80">
+                            A global branding and digital design studio building products, services, and eCommerce experiences that turn cultural values into company value.
+                        </p>
+<button class="group relative flex items-center justify-center w-32 h-32 md:w-48 md:h-48 rounded-full border-2 border-on-primary hover:bg-on-primary transition-all duration-500 overflow-hidden">
+<span class="font-label-mono text-label-mono text-on-primary group-hover:text-primary transition-colors z-10">WATCH REEL</span>
+<div class="absolute inset-0 bg-tertiary-fixed-dim scale-0 group-hover:scale-100 transition-transform duration-500 rounded-full"></div>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 right-margin-desktop hidden md:block">
+<span class="font-label-mono text-label-mono uppercase tracking-[0.3em] rotate-90 origin-right inline-block">EST. 2010 — ∞</span>
+</div>
+</header>
+<!-- Recognition Marquee -->
+<section class="py-stack-lg bg-surface border-b-2 border-primary">
+<div class="marquee">
+<div class="marquee-content py-4">
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase mx-12">Adweek Agency Spotlight</span>
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase mx-12">Webby Awards 2024</span>
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase mx-12">Awwwards SOTD</span>
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase mx-12">FWA Site of the Month</span>
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase mx-12">Adweek Agency Spotlight</span>
+<span class="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase mx-12">Webby Awards 2024</span>
+</div>
+</div>
+</section>
+<!-- Featured Work Grid -->
+<section class="px-margin-mobile md:px-margin-desktop py-section-gap bg-background" id="work">
+<div class="flex justify-between items-end mb-24">
+<div>
+<h2 class="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-4">Featured Work</h2>
+<div class="w-24 h-1 bg-primary"></div>
+</div>
+<a class="font-label-mono text-label-mono uppercase border-b border-primary pb-1 hover:text-tertiary-fixed-dim transition-colors" href="#">See all projects</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Project 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-8 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A striking minimalist product photography shot of a sleek black mountain bike against a stark white background. The lighting is high-contrast, casting long dramatic shadows. The image has a professional, high-end commercial aesthetic with a focus on geometric lines and premium materials. Achromatic color palette with deep blacks and bright whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDclxhusrsVs1Q29ZpHZ_Yg9Dp4FIl7u9-_qvNoB3ybQPKvVjygBXRlV3gG2zQYLd74taj_Jvq2FAoMpub1gepC20awV5fHcbGrUsAScLnavONrefa9SnhOKZzmfYGCxDkW7bm6jnBNYUGoeR8pRX1Gtp1LDyeIec1qF4Ryd0jQeBLmIrYKmpw-Ma3vtYO54mw8z8QqC7vEqDp-C86kWw7qcuA1J4nCFu-gY401bC8MLxgHg0rfHmswsGloDY6HBOoIwut_OPIGDw"/>
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-500"></div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-[24px] uppercase mb-2">VELO / PERFORMANCE</h3>
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase">E-commerce / Branding</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group cursor-pointer md:mt-24">
+<div class="relative aspect-[3/4] overflow-hidden mb-8 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An artistic high-fashion editorial portrait of a model in a vibrant red outfit, posed against a textured grey urban wall. The lighting is soft but directed, highlighting the fabric's movement and texture. The overall mood is avant-garde and sophisticated, with a restricted color palette of red, grey, and black. Minimalist composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCJoVzgc8Th801YPR92_y7fl-ppC-0hMU8krszups9t-2NUwStzjTKwefVA25BObO7kbvQteP3s6x9dGVxXhVsaAHMan6S-DCYbnK1K1oq3WPqbdknb_ggTcHZId3wNAYJk_AB0Y8vn2PBx743y6GITg2PPV7laij7BSta5ctlY2nnVV26JSDxJP8l1AB0wS8CD7tz8bgtCJCCX675xGIVRLffh0FnmBJ5QmthGeuwREaK3HNil7U6ZUerXcFwgqnKSflSmVjoSw"/>
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-500"></div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-[24px] uppercase mb-2">MUSE / EDITORIAL</h3>
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Digital Design / Content</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-8 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A wide-angle landscape photograph of a solitary modern architectural structure sitting on a rugged, dark coastline during the blue hour. The building glows with warm internal lights, contrasting against the cold blues and deep blacks of the sea and sky. Pristine, minimalist architecture with clean glass and steel lines. Cinematic and serene atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS4rtUTAF4D59-3JhWv3dT7HGUsxdZvSIL75nt7qMwHYzEq--bnShMI-uA4Jycfv-78N64ANRSGFZSLHbxNlgFoZHP2nZxlfRTlTx4o8JDcxxt1rQlx4F6bQNS-epPvbAMA74VAn31GCIVaTdKW_wQaKmbb3ThMUCvPcGhBcPQTl_AhKSnuERNKsUfywHivl8X9kGMTwDIxW2Q_zSXSUoQxCN1IIPQNIopfaPLoHaK26kdNs8CCRJJNgJ35c3YzWm0M7dC2baUZw"/>
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-500"></div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-[24px] uppercase mb-2">AXIS / ARCHITECTURE</h3>
+<p class="font-label-mono text-label-mono text-on-surface-variant uppercase">Visual Identity / Web</p>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Services / Capability Section -->
+<section class="bg-primary text-on-primary px-margin-mobile md:px-margin-desktop py-section-gap" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<div class="md:col-span-5">
+<h2 class="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-12">BASIC/DEPT® IS A GLOBAL BRANDING AND DESIGN AGENCY.</h2>
+<button class="border-2 border-on-primary px-10 py-4 font-label-mono text-label-mono uppercase hover:bg-tertiary-fixed-dim hover:text-primary transition-all duration-300">Learn More</button>
+</div>
+<div class="md:col-span-6 md:col-start-7 space-y-12">
+<div class="border-t-2 border-on-primary pt-8 group cursor-default">
+<div class="flex justify-between items-center mb-6">
+<span class="font-label-mono text-label-mono opacity-50">01</span>
+<h4 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase">Branding</h4>
+</div>
+<p class="font-body-md text-body-md text-on-primary/60 max-w-md group-hover:text-on-primary transition-colors">We define brand identities that cut through the noise, combining strategic depth with visual excellence.</p>
+</div>
+<div class="border-t-2 border-on-primary pt-8 group cursor-default">
+<div class="flex justify-between items-center mb-6">
+<span class="font-label-mono text-label-mono opacity-50">02</span>
+<h4 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase">Digital</h4>
+</div>
+<p class="font-body-md text-body-md text-on-primary/60 max-w-md group-hover:text-on-primary transition-colors">Crafting high-end digital experiences, from award-winning websites to complex product ecosystems.</p>
+</div>
+<div class="border-t-2 border-on-primary pt-8 group cursor-default">
+<div class="flex justify-between items-center mb-6">
+<span class="font-label-mono text-label-mono opacity-50">03</span>
+<h4 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase">Strategy</h4>
+</div>
+<p class="font-body-md text-body-md text-on-primary/60 max-w-md group-hover:text-on-primary transition-colors">Turning cultural insights into business results through rigorous research and creative foresight.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- News Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-section-gap bg-background" id="thinking">
+<div class="flex justify-between items-end mb-24">
+<h2 class="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase">News / Thinking</h2>
+<a class="font-label-mono text-label-mono uppercase border-b-2 border-primary pb-1 group flex items-center gap-2" href="#">
+                View all 
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">north_east</span>
+</a>
+</div>
+<div class="space-y-0">
+<!-- News Item 1 -->
+<a class="group block border-t-2 border-primary py-12 hover:bg-tertiary-fixed-dim transition-colors px-4 -mx-4" href="#">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+<div class="flex items-start gap-12">
+<span class="font-label-mono text-label-mono text-on-surface-variant">04.12.24</span>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-[40px] uppercase max-w-2xl group-hover:translate-x-4 transition-transform duration-500">The Intersection of Culture and Commerce in 2025</h3>
+</div>
+<div class="relative w-32 h-32 md:w-48 md:h-24 overflow-hidden hidden md:block">
+<img class="w-full h-full object-cover" data-alt="A high-contrast abstract digital artwork with overlapping translucent layers of black and blush pink. Sharp geometric shapes intersect with organic gradients, creating a sense of depth and movement. Modern, minimalist, and conceptually deep visual style. Achromatic primary tones with soft pink accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpk2i4f33ceWxAshFzpn18dCe4aDrwxxbx24lLghuaAqHqFAzMhWn-3_v4ELLwYYKDtIv8P2CHGWb9I-0zi2hDreJQomr_lbHdsdU6ag25hj15apDZWODo5SnLguV5IIkm5URkG42CtFrR9wP8VkTkp7biku_oga1OADLZf1z702YcBdldB6yH30xcvKRWfe7Q0HTqIjOFEcGyzgGEBhClPxzhK5exjHlXuk5jbiv7jHZZHWHbPw_H2OQKZhW2P4JSYTgO7i_3-g"/>
+</div>
+</div>
+</a>
+<!-- News Item 2 -->
+<a class="group block border-t-2 border-primary py-12 hover:bg-tertiary-fixed-dim transition-colors px-4 -mx-4" href="#">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+<div class="flex items-start gap-12">
+<span class="font-label-mono text-label-mono text-on-surface-variant">03.22.24</span>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-[40px] uppercase max-w-2xl group-hover:translate-x-4 transition-transform duration-500">Why Minimalism Still Wins the Web</h3>
+</div>
+<div class="relative w-32 h-32 md:w-48 md:h-24 overflow-hidden hidden md:block">
+<img class="w-full h-full object-cover" data-alt="An extreme close-up of high-quality premium paper texture with a single sharp black line printed across it. The lighting is harsh, highlighting the tactile fibers of the material. A study in minimalist macro photography, emphasizing precision, quality, and restraint. Black and white high-contrast aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKMnpFHBiDdTdLpcXEcR2v9gZj5KDEdYmkK9o1erzw3TWq36vG5xPqJ8MiLJHlEkpQ03u19Z4WV2tl46JwJZDIBjwI25xCNko0sVbUSn2hJSQUS4Wb_7W7D_1msN-YnnwR4aipBkRz4hRsX2Lg7xRQduHY_EMK5FAYrukt0FnTac1F024PsknD644n828FAwkFVzEBbVFPADPMnBM8LWd0CGeAPCYkGFptbk7JpV8fx1QKF1l0fm42RAMcWMTuT0axpH2qqtpQeg"/>
+</div>
+</div>
+</a>
+<!-- News Item 3 -->
+<a class="group block border-t-2 border-b-2 border-primary py-12 hover:bg-tertiary-fixed-dim transition-colors px-4 -mx-4" href="#">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+<div class="flex items-start gap-12">
+<span class="font-label-mono text-label-mono text-on-surface-variant">02.15.24</span>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-[40px] uppercase max-w-2xl group-hover:translate-x-4 transition-transform duration-500">Studio_X Awarded Agency of the Year</h3>
+</div>
+<div class="relative w-32 h-32 md:w-48 md:h-24 overflow-hidden hidden md:block">
+<img class="w-full h-full object-cover" data-alt="A minimalist architectural detail showing a sharp corner where two concrete walls meet under a clear sky. A single bright spotlight creates a stark shadow on the surface. Professional architectural photography style with a focus on geometric purity and high-contrast tonal ranges. Bold black and white composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxfCjEQWyIMp8qSTWayj1_MyfL0YEhl8NUr-C7bJGRw482NEt5tgLqxUmt865eNgfg7uYKlob3o8qcY0QPkgX_82v1IR2iDFBM3-ZawoLbulNnSR2QU09fYE55War4OGjBpiiupcM_QkxTeWWIW75NFUz9oecgvyq8CIh5_-2yIzAThu7Uaz1mznfWINwh_-zogyKeM5r-OwdZhchx2DN2N9h5i5O8fFGL4hY-d_W3pRF0ZLScV7KvCNTQqEWpudM3bgyiEKtBSg"/>
+</div>
+</div>
+</a>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-surface-container-lowest text-on-primary dark:text-on-surface w-full relative border-t-2 border-primary dark:border-outline" id="contact">
+<div class="flex flex-col w-full px-margin-mobile md:px-margin-desktop py-section-gap gap-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<div class="md:col-span-6">
+<span class="font-display-xl text-display-xl uppercase block mb-12">STUDIO_X</span>
+<div class="space-y-4">
+<p class="font-body-lg text-body-lg max-w-sm text-on-primary/60">Have a project in mind? Let's connect and build something extraordinary together.</p>
+<a class="font-headline-lg text-headline-lg-mobile md:text-headline-lg block hover:text-tertiary-fixed-dim transition-colors underline decoration-2 underline-offset-8" href="mailto:hello@studiox.com">hello@studiox.com</a>
+</div>
+</div>
+<div class="md:col-span-3 md:col-start-9">
+<h5 class="font-label-mono text-label-mono uppercase mb-8 opacity-50 tracking-widest">Connect</h5>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md uppercase tracking-widest hover:text-tertiary-fixed transition-all duration-200" href="#">Instagram</a></li>
+<li><a class="font-body-md text-body-md uppercase tracking-widest hover:text-tertiary-fixed transition-all duration-200" href="#">LinkedIn</a></li>
+<li><a class="font-body-md text-body-md uppercase tracking-widest hover:text-tertiary-fixed transition-all duration-200" href="#">Twitter</a></li>
+<li><a class="font-body-md text-body-md uppercase tracking-widest hover:text-tertiary-fixed transition-all duration-200" href="#">Behance</a></li>
+<li><a class="font-body-md text-body-md uppercase tracking-widest hover:text-tertiary-fixed transition-all duration-200 underline" href="#">Newsletter</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-on-primary/20 pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-label-mono text-label-mono">©2024 STUDIO_X. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-8">
+<a class="font-label-mono text-label-mono uppercase hover:text-tertiary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-mono text-label-mono uppercase hover:text-tertiary-fixed transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        const cursor = document.getElementById('custom-cursor');
+        const cursorText = cursor.querySelector('.cursor-text');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        const activeElements = document.querySelectorAll('a, button, .group.cursor-pointer');
+        activeElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('cursor-active');
+                if (el.classList.contains('cursor-pointer')) {
+                    cursorText.innerText = 'View';
+                } else {
+                    cursorText.innerText = 'Open';
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('cursor-active');
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('translate-y-12');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'translate-y-12', 'opacity-0');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
