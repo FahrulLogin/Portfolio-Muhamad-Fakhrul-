@@ -28,7 +28,7 @@ export default function NewsThinking() {
     {
       id: 3,
       date: "02.15.24",
-      title: "Studio_X Awarded Agency of the Year",
+      title: "RRWUL Awarded Agency of the Year",
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCxfCjEQWyIMp8qSTWayj1_MyfL0YEhl8NUr-C7bJGRw482NEt5tgLqxUmt865eNgfg7uYKlob3o8qcY0QPkgX_82v1IR2iDFBM3-ZawoLbulNnSR2QU09fYE55War4OGjBpiiupcM_QkxTeWWIW75NFUz9oecgvyq8CIh5_-2yIzAThu7Uaz1mznfWINwh_-zogyKeM5r-OwdZhchx2DN2N9h5i5O8fFGL4hY-d_W3pRF0ZLScV7KvCNTQqEWpudM3bgyiEKtBSg",
       alt: "A minimalist architectural detail showing a sharp corner where two concrete walls meet under a clear sky."
     }

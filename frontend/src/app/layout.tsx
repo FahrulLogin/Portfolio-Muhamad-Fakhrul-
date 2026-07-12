@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "STUDIO_X | Premium Creative Portfolio",
+  title: "RRWUL | Premium Creative Portfolio",
   description: "A global branding and digital design studio building products, services, and eCommerce experiences that turn cultural values into company value.",
 };
 

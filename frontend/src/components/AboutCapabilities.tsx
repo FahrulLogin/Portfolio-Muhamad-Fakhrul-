@@ -24,7 +24,7 @@ export default function AboutCapabilities() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
         <div className="md:col-span-5">
           <h2 className="font-display-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-12">
-            STUDIO_X IS A GLOBAL BRANDING AND DESIGN AGENCY.
+            RRWUL IS A GLOBAL BRANDING AND DESIGN AGENCY.
           </h2>
           <button className="border-2 border-on-primary px-10 py-4 font-label-mono text-label-mono uppercase hover:bg-tertiary-fixed-dim hover:text-primary transition-all duration-300">
             Learn More

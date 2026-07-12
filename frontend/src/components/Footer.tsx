@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
           <div className="md:col-span-6">
             <span className="font-display-xl text-[64px] sm:text-[84px] md:text-display-xl uppercase block mb-12 leading-none">
-              STUDIO_X
+              RRWUL
             </span>
             <div className="space-y-4">
               <p className="font-body-lg text-body-lg max-w-sm text-on-primary/60">
@@ -48,7 +48,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-on-primary/20 pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="font-label-mono text-label-mono">©2026 STUDIO_X. ALL RIGHTS RESERVED.</p>
+          <p className="font-label-mono text-label-mono">©2026 RRWUL. ALL RIGHTS RESERVED.</p>
           <div className="flex gap-8">
             <a className="font-label-mono text-label-mono uppercase hover:text-tertiary-fixed transition-colors" href="#">Privacy Policy</a>
             <a className="font-label-mono text-label-mono uppercase hover:text-tertiary-fixed transition-colors" href="#">Terms of Service</a>

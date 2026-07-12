@@ -12,7 +12,7 @@ export default function Navbar() {
           className="font-display-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tighter uppercase" 
           href="#"
         >
-          STUDIO_X
+          RRWUL
         </a>
 
         {/* Desktop Links */}
